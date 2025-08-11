@@ -23,9 +23,14 @@ root
 ```
 
 > [!IMPORTANT]
+> Note that you can make multiple packs within one mod by calling the utility functions multiple times..
+
+# Utility Functions
+
+> [!IMPORTANT]
 > Keep in mind that in both Pack_Vanilla and Pack_Modded, all entries in sound_table (except for modded's second index, in which that is the key to the replaced sound except without the mod prefix) should have the same name as the file in assets/sounds, excluding the file extention.
 
-# BSFX.Pack_Vanilla
+## BSFX.Pack_Vanilla
 This function is used to register a soundpack for vanilla sound replacements in your mod. It takes 1 argument as a table (args).
 - `name` - String. The name of the soundpack.
 - `description` - Table/String array. The description of the soundpack.
@@ -41,7 +46,7 @@ sound_table = {
 ```
  - `f_extension?` - String. The extension of all sound files in `sound_table`. If not present, `.ogg` is used.
 
-# BSFX.Pack_Modded
+## BSFX.Pack_Modded
 This function is used to register a soundpack for modded replacements in your mod. It takes 1 argument as a table (args).
 - `name` - String. The name of the soundpack.
 - `description` - Table/String array. The description of the soundpack.
