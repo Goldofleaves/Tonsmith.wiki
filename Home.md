@@ -26,5 +26,5 @@ root
 This function is used to register a soundpack in your mod. It takes 4 parameters:
 - `name` - String. The name of the soundpack.
 - `desc` - Table. The description of the soundpack.
-- `thumb` - String. A thumbnail to be displayed in-game. It should point towards an image inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
+- `thumb` - String. A thumbnail to be displayed in-game. It should point towards an image with resolution 71 x 95 inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
 - `sound_table` - Table. An array of all sound names that are in the soundpack. It should exclude the file extension. **Only .ogg files are supported.**
