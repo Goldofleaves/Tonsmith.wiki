@@ -49,6 +49,10 @@ This function is used to register a soundpack for modded replacements in your mo
 - `thumbnail` - String. A thumbnail to be displayed in-game. It should point towards a 71x95 image inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
 - `modprefix` - The mod prefix the sound pack replaces. Includes the "_" (Underscore).
 - `mod` - The mod whos sound you replace.
+
+> [!Tip]
+> This is purely cosmetic.
+
 - `sound_table` - Table/String array. An table of all sound names that are in the soundpack. It should exclude the file extension.
 Structure: 
 ```
