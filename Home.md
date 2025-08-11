@@ -31,7 +31,7 @@ This function is used to register a soundpack for vanilla sound replacements in 
 - `description` - Table/String array. The description of the soundpack.
 - `authors` - Table/String array. A list of all authors of the soundpack.
 - `thumbnail` - String. A thumbnail to be displayed in-game. It should point towards a 71x95 image inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
-- `sound_table` - Table/String array. An array of all sound names that are in the soundpack. It should exclude the file extension.Structure: 
+- `sound_table` - Table/String array. An array of all sound names that are in the soundpack. It should exclude the file extension. Structure: 
 ```
 sound_table = {
     "1st sound",
