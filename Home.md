@@ -23,7 +23,7 @@ root
 ```
 
 > [!IMPORTANT]
-> Keep in mind that in both Pack_Vanilla and Pack_Modded, all entries in sound_table (except for modded's second index) should have the same name as the file in assets/sounds, excluding the file extention.
+> Keep in mind that in both Pack_Vanilla and Pack_Modded, all entries in sound_table (except for modded's second index, in which that is the key to the replaced sound except without the mod prefix) should have the same name as the file in assets/sounds, excluding the file extention.
 
 # BSFX.Pack_Vanilla
 This function is used to register a soundpack for vanilla sound replacements in your mod. It takes 1 argument as a table (args).
