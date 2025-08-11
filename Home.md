@@ -22,6 +22,9 @@ root
     ... etc
 ```
 
+> [!IMPORTANT]
+> Keep in mind that in both Pack_Vanilla and Pack_Modded, all entries in sound_table (except for modded's second index) should have the same name as the file in assets/sounds, excluding the file extention.
+
 # BSFX.Pack_Vanilla
 This function is used to register a soundpack for vanilla sound replacements in your mod. It takes 1 argument as a table (args).
 - `name` - String. The name of the soundpack.
@@ -56,6 +59,3 @@ sound_table = {
 }
 ```
  - `f_extension?` - String. The extension of all sound files in `sound_table`. If not present, `.ogg` is used.
-
-> [!IMPORTANT]
-> Keep in mind that in both Pack_Vanilla and Pack_Modded, all entries in sound_table (except for modded's second index) should have the same name as the file in assets/sounds, excluding the file extention..
