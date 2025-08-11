@@ -28,7 +28,14 @@ This function is used to register a soundpack for vanilla sound replacements in 
 - `description` - Table/String array. The description of the soundpack.
 - `authors` - Table/String array. A list of all authors of the soundpack.
 - `thumbnail` - String. A thumbnail to be displayed in-game. It should point towards a 71x95 image inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
-- `sound_table` - Table/String array. An array of all sound names that are in the soundpack. It should exclude the file extension.
+- `sound_table` - Table/String array. An array of all sound names that are in the soundpack. It should exclude the file extension.Structure: 
+```
+sound_table = {
+    "1st sound",
+    "2nd sound",
+    -- and so forth.
+}
+```
  - `f_extension?` - String. The extension of all sound files in `sound_table`. If not present, `.ogg` is used.
 
 # BSFX.Pack_Modded
@@ -49,3 +56,6 @@ sound_table = {
 }
 ```
  - `f_extension?` - String. The extension of all sound files in `sound_table`. If not present, `.ogg` is used.
+
+> [!IMPORTANT]
+> Keep in mind that in both Pack_Vanilla and Pack_Modded, all entries in sound_table (except for modded's second index) should have the same name as the file in assets/sounds, excluding the file extention..
