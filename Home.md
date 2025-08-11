@@ -58,7 +58,7 @@ This function is used to register a soundpack for modded replacements in your mo
 > [!Tip]
 > This is purely cosmetic.
 
-- `sound_table` - Table/String array. An table of all sound names that are in the soundpack. It should exclude the file extension.
+- `sound_table` - Table. A table of all sound names that are in the soundpack. It should exclude the file extension.
 Structure: 
 ```
 sound_table = {
