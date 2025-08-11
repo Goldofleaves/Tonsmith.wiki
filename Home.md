@@ -23,7 +23,7 @@ root
 ```
 
 > [!IMPORTANT]
-> Note that you can make multiple packs within one mod by calling the utility functions multiple times..
+> Note that you can make multiple packs within one mod by calling the utility functions multiple times.
 
 # Utility Functions
 
