@@ -23,8 +23,10 @@ root
 ```
 
 # BSFX.Pack
-This function is used to register a soundpack in your mod. It takes 4 parameters:
+This function is used to register a soundpack in your mod. It takes 1 argument as a table (args).
 - `name` - String. The name of the soundpack.
-- `desc` - Table. The description of the soundpack.
-- `thumb` - String. A thumbnail to be displayed in-game. It should point towards an image with resolution 71 x 95 inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
-- `sound_table` - Table. An array of all sound names that are in the soundpack. It should exclude the file extension. **Only .ogg files are supported.**
+- `description` - Table/String array. The description of the soundpack.
+- `authors` - Table/String array. A list of all authors of the soundpack.
+- `thumbnail` - String. A thumbnail to be displayed in-game. It should point towards a 71x95 image inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
+- `sound_table` - Table/String array. An array of all sound names that are in the soundpack. It should exclude the file extension.
+ - `f_extension?` - String. The extension of all sound files in `sound_table`. If not present, `.ogg` is used.
