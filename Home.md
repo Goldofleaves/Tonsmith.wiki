@@ -36,8 +36,9 @@ This function is used to register a soundpack. It takes 1 argument as a table (a
 - `sound_table?` - Table. An array of all sound names that are in the soundpack. It should exclude the file extension.
   - `key` - The sound key one is replacing
   - `file?` - The file used for the sound. If absent, `key` is used
-  - `extention?` - The file extention used for the sound. Defaults to ".ogg".
-  - `prefix?` - The prefix of the mod name your sound replaces (if any). Requires the "_". Leave blank if used a vanilla sound.
+  - `extention = "ogg"` - The file extention used for the sound.
+  - `prefix?` - The prefix of the mod the sound originates from. Leave blank if is a vanilla sound.
+
 For further information on the other parameters, check SMODS' documentation in [SMODS.Sound](https://github.com/Steamodded/smods/wiki/SMODS.Sound).
 Template:
 ```lua
