@@ -1,4 +1,4 @@
-Welcome to the BetterSFX wiki!
+Welcome to the Tonsmith wiki!
 
 This wiki will gide you through the process of creating a soundpack compatible with **BetterSFX**.
 
@@ -23,7 +23,7 @@ root
 ```
 # Utility Functions
 
-## BSFX.Pack
+## TNSMI.Pack
 > [!NOTE]
 > One can make multiple packs within one mod by calling this function multiple times.
 
