@@ -23,24 +23,26 @@ root
 ```
 # Utility Functions
 
-## BSFX.Pack_Vanilla
+## BSFX.Pack
 > [!NOTE]
 > One can make multiple packs within one mod by calling this function multiple times.
 
 This function is used to register a soundpack. It takes 1 argument as a table (args).
 - `name?` - String. The name of the soundpack.
 - `description?` - Table/String array. The description of the soundpack.
-- `authors?` - Table/String array. A list of all authors of the soundpack.
+- `authors?` - Table/String array. A list of all authors of the soundpack
+- `mods?` - Table/String array. A list of all mods the soundpack replaces This is purely cosmetic.
 - `thumbnail?` - String. A thumbnail to be displayed in-game. It should point towards a 71x95 image inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
 - `sound_table?` - Table. An array of all sound names that are in the soundpack. It should exclude the file extension.
   - `key` - The sound key one is replacing
   - `file?` - The file used for the sound. If absent, `key` is used
-  - `extension` = "ogg" - The file extension this sound uses.
-
-Further information in [SMODS.Sound](https://github.com/Steamodded/smods/wiki/SMODS.Sound)
+  - `extention?` - The file extention used for the sound. Defaults to ".ogg".
+  - `prefix?` - The prefix of the mod name your sound replaces (if any). Requires the "_". Leave blank if used a vanilla sound.
+For further information on the other parameters, check SMODS' documentation in [SMODS.Sound](https://github.com/Steamodded/smods/wiki/SMODS.Sound).
+Template:
 ```lua
 sound_table = {
-    { key = "sound_key", file = "sound_file", extension = "ogg", pitch = 0.7, volume = 0.6, sync = false },
+    { key = "sound_key", prefix = "MyMod_", extention = ".wav", file = "sound_file", pitch = 0.7, volume = 0.6, sync = false },
 }
 ```
 
