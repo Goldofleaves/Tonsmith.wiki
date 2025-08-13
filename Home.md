@@ -35,11 +35,105 @@ This function is used to register a soundpack. It takes 1 argument as a table (a
 - `sound_table?` - Table. An array of all sound names that are in the soundpack. It should exclude the file extension.
   - `key` - The sound key one is replacing
   - `file?` - The file used for the sound. If absent, `key` is used
+  - `extension` = "ogg" - The file extension this sound uses.
 
 Further information in [SMODS.Sound](https://github.com/Steamodded/smods/wiki/SMODS.Sound)
 ```lua
 sound_table = {
-    { key = "sound_key", file = "sound_file", pitch = 0.7, volume = 0.6, sync = false },
+    { key = "sound_key", file = "sound_file", extension = "ogg", pitch = 0.7, volume = 0.6, sync = false },
 }
 ```
- - `f_extension?` - String. The extension of all sound files in `sound_table`. If not present, `.ogg` is used.
+
+For the convenience of all users, an skeleton of this function is provided, containing all vanilla sounds.
+```lua
+BSFX.Pack{ 
+    name = "Name",
+    description = {
+        "Description",
+    },
+    mods = {"Vanilla"},
+    authors = {"Author"},
+    sound_table = {
+        { key = "ambientFire1", },
+        { key = "ambientFire2" },
+        { key = "ambientFire3" },
+        { key = "ambientOrgan1" },
+        { key = "button" },
+        { key = "cancel" },
+        { key = "card1" },
+        { key = "card3" },
+        { key = "cardFan2" },
+        { key = "cardSlide1" },
+        { key = "cardSlide2" },
+        { key = "chips1" },
+        { key = "chips2" },
+        { key = "coin1" },
+        { key = "coin2" },
+        { key = "coin3" },
+        { key = "coin4" },
+        { key = "coin5" },
+        { key = "coin6" },
+        { key = "coin7" },
+        { key = "crumple1" },
+        { key = "crumple2" },
+        { key = "crumple3" },
+        { key = "crumple4" },
+        { key = "crumple5" },
+        { key = "crumpleLong1" },
+        { key = "crumpleLong2" },
+        { key = "explosion_buildup1" },
+        { key = "explosion_release1" },
+        { key = "explosion1" },
+        { key = "foil1" },
+        { key = "foil2" },
+        { key = "generic1" },
+        { key = "glass1" },
+        { key = "glass2" },
+        { key = "glass3" },
+        { key = "glass4" },
+        { key = "glass5" },
+        { key = "glass6" },
+        { key = "gold_seal" },
+        { key = "gong" },
+        { key = "highlight1" },
+        { key = "highlight2" },
+        { key = "holo1" },
+        { key = "introPad1" },
+        { key = "magic_crumple" },
+        { key = "magic_crumple2" },
+        { key = "magic_crumple3" },
+        { key = "multhit1" },
+        { key = "multhit2" },
+        { key = "music1" },
+        { key = "music2" },
+        { key = "music3" },
+        { key = "music4" },
+        { key = "music5" },
+        { key = "negative" },
+        { key = "other1" },
+        { key = "paper1" },
+        { key = "polychrome1" },
+        { key = "slice1" },
+        { key = "splash_buildup" },
+        { key = "tarot1" },
+        { key = "tarot2" },
+        { key = "timpani" },
+        { key = "voice1" },
+        { key = "voice2" },
+        { key = "voice3" },
+        { key = "voice4" },
+        { key = "voice5" },
+        { key = "voice6" },
+        { key = "voice7" },
+        { key = "voice8" },
+        { key = "voice9" },
+        { key = "voice10" },
+        { key = "voice11" },
+        { key = "whoosh_long" },
+        { key = "whoosh" },
+        { key = "whoosh1" },
+        { key = "whoosh2" },
+        { key = "win" }
+    },
+}
+```
