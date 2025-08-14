@@ -140,3 +140,29 @@ BSFX.Pack{
     },
 }
 ```
+
+> [!NOTE]
+> Tonsmith crashes when loading a modded sound if the mod the sound replaces isnt loaded. To prevent that, you can use a local variable that is all vanilla sounds that your soundpack adds and use if statements to add/remove sounds from it.
+> Example: 
+```lua
+local soundtable = {
+    {key = "key", file = "file"},
+    -- and so forth
+}
+if next(SMODS.find_mod("Mod1")) then 
+    soundtable[#soundtable+1] = {key = "Mod1_snd", file = "Mod1_file"}
+    soundtable[#soundtable+1] = {key = "Mod1_snd2", file = "Mod1_file2"}
+    -- and so forth
+end
+if next(SMODS.find_mod("Mod2")) then 
+    soundtable[#soundtable+1] = {key = "Mod2_snd", file = "Mod2_file"}
+    soundtable[#soundtable+1] = {key = "Mod2_snd2", file = "Mod2_file2"}
+    -- and so forth
+end
+-- and so forth
+TNSMI.Pack{ 
+    name = "Name",
+    -- ... other parameters
+    sound_table = soundtable
+}
+```
