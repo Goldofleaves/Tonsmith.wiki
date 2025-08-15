@@ -12,10 +12,10 @@ root
 └ assets
   ├ 1x
   │ ├ modicon.png?
-  │ └ thumbnail.png
+  │ └ thumbnail.png?
   ├ 2x
   │ ├ modicon.png?
-  │ └ thumbnail.png
+  │ └ thumbnail.png?
   └ sounds
     ├ ambientFire1.ogg?
     ├ ambientFire2.ogg?
@@ -29,7 +29,19 @@ root
 
 This function is used to register a soundpack. It takes 1 argument as a table (args).
 - `name?` - String. The name of the soundpack.
-- `description?` - Table/String array. The description of the soundpack.
+- `description?` - Table. The description of the soundpack. Supports localization to an extent using the following structure:
+```lua
+description = {
+    {
+        lan = 'en-us', -- Language key. Defaults to 'en-us' if no localization exists for the current language.
+        text = {
+            "first line",
+            "second line"
+        }
+    }
+    -- Add as many entries as languages one wants.
+}
+```
 - `authors?` - Table/String array. A list of all authors of the soundpack
 - `mods?` - Table/String array. A list of all mods the soundpack replaces This is purely cosmetic.
 - `thumbnail?` - String. A thumbnail to be displayed in-game. It should point towards a 71x95 image inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
@@ -52,8 +64,13 @@ For the convenience of all users, an skeleton of this function is provided, cont
 BSFX.Pack{ 
     name = "Name",
     description = {
-        "Description",
-    },
+        {
+            lan = 'en-us',
+            text = {
+                "Description",
+            }
+        }
+    }
     mods = {"Vanilla"},
     authors = {"Author"},
     sound_table = {
