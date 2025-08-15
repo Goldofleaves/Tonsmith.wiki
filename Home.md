@@ -1,6 +1,6 @@
 Welcome to the Tonsmith wiki!
 
-This wiki will gide you through the process of creating a soundpack compatible with **BetterSFX**.
+This wiki will gide you through the process of creating a soundpack compatible with **Tonsmith**.
 
 # Mod structure
 
