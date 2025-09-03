@@ -3,11 +3,12 @@ Welcome to the Tonsmith wiki!
 This wiki will gide you through the process of creating a soundpack compatible with **Tonsmith**.
 
 # Mod structure
+A soundpack is basically a mod that contains and loads at least one **TNSMI.pack** (more on that later) function inside it.
 
 To create a soundpack, one must create the following mod structure.
 ```
-root
-├ Main.lua
+root (a folder inside your mods directory)
+├ main.lua
 ├ manifest.json
 └ assets
   ├ 1x
@@ -21,9 +22,69 @@ root
     ├ ambientFire2.ogg?
     ... etc
 ```
-# Utility Functions
 
-## TNSMI.Pack
+## manifest.json
+
+This file tells steamodded that your mod exists and how to load it. The most barebones file should look like this.
+
+```json
+{
+	"id": "na",
+	"name": "My soundpack",
+	"author": ["Your name"],
+	"description": "Soundpack description",
+	"prefix": "na",
+	"main_file": "main.lua",
+	"priority": 0,
+	"version": "1.0.0",
+	"dependencies": [
+		"tonsmith (>=1.*)"
+	]
+}
+```
+One should change the `id` and `prefix` of the mod, very importantly, as well as optionally the `name`, `description` and `author`s of the soundpack.
+
+> [!Note]
+> The `id` and `prefix` tell steamodded how to identify your mod and whatever it creates. It is recommended to keep them the same and both between 3 and 5 characters long.
+
+> [!Important]
+> This description won't be the one displayed in the soundpack selection menu, but rather when one opens the mod through steamodded's mod menu.
+
+
+For a more complete guide on how to set up your manifest file, read the [official SMODS wiki page](https://github.com/Steamodded/smods/wiki/Mod-Metadata)
+
+## main.lua
+
+This file will be the one loaded for your soundpack through **TNSMI.Pack**. Feel free to copy and paste this example:
+
+```lua
+TNSMI.Pack{ 
+    name = "Name",
+    description = {
+        { -- Descriptions can be localized for different languages. 'en_us' is the code for english.
+            lan = 'en-us',
+            text = { -- The description can have multiple lines
+                "Line 1",
+                "Line 2",
+            }
+        }
+    },
+    sound_table = { -- Here is where one defines the sounds to replace.
+        -- Each entry can have different fields, the only one being required is 'key',
+        -- which points to the sound one wants to replace.
+        { key = "ambientFire1" }, 
+    }
+}
+```
+Further details on how to utilize TNSMI.Pack below.
+
+## assets
+This is a folder containing all assets (both sounds and thumbnail) for your soundpack. Inside it, create three folders: `1x`, `2x` and `sounds`.
+
+- The first two are where one places images, at normal and double the resolution. This is where one should place the soundpack's thumbnail, if any.\
+- The sounds folder is where one should place all the sound files. It is optional for the filenames to be the same as the sound one is replacing, but recommended if one isn't experienced on making mods.
+
+# TNSMI.Pack
 > [!NOTE]
 > One can make multiple packs within one mod by calling this function multiple times.
 
