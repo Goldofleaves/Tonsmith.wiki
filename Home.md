@@ -61,7 +61,7 @@ sound_table = {
 
 For the convenience of all users, an skeleton of this function is provided, containing all vanilla sounds.
 ```lua
-BSFX.Pack{ 
+TNSMI.Pack{ 
     name = "Name",
     description = {
         {
