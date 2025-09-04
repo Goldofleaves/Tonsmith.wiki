@@ -111,6 +111,7 @@ description = {
   - `file?` - The file used for the sound. If absent, `key` is used
   - `extention = ".ogg"` - The file extention used for the sound.
   - `prefix?` - The prefix of the mod the sound originates from. Leave blank if is a vanilla sound.
+  - `req_mod` - String. Used for modded sounds. Prevents the sound from being loaded if the specified mod isn't present.
 
 For further information on the other parameters, check SMODS' documentation in [SMODS.Sound](https://github.com/Steamodded/smods/wiki/SMODS.Sound).
 Template:
@@ -120,7 +121,7 @@ sound_table = {
 }
 ```
 
-For the convenience of all users, an skeleton of this function is provided, containing all vanilla sounds.
+For the convenience of all users, a skeleton of this function is provided, containing all vanilla sounds.
 ```lua
 TNSMI.Pack{ 
     name = "Name",
@@ -219,28 +220,31 @@ TNSMI.Pack{
 }
 ```
 
+
 > [!NOTE]
-> Tonsmith crashes when loading a modded sound if the mod the sound replaces isnt loaded. To prevent that, you can use a local variable that is all vanilla sounds that your soundpack adds and use if statements to add/remove sounds from it.
+> **DEPRECATED, applies to tonsmith v1.1.0 and older**\
+> Tonsmith crashes when loading a modded sound if the mod the sound replaces isn't loaded. To prevent that, you can use a local variable that is all vanilla sounds that your soundpack adds and use if statements to add/remove sounds from it.
+> 
 > Example: 
-```lua
-local soundtable = {
-    {key = "key", file = "file"},
-    -- and so forth
-}
-if next(SMODS.find_mod("Mod1")) then 
-    soundtable[#soundtable+1] = {key = "Mod1_snd", file = "Mod1_file"}
-    soundtable[#soundtable+1] = {key = "Mod1_snd2", file = "Mod1_file2"}
-    -- and so forth
-end
-if next(SMODS.find_mod("Mod2")) then 
-    soundtable[#soundtable+1] = {key = "Mod2_snd", file = "Mod2_file"}
-    soundtable[#soundtable+1] = {key = "Mod2_snd2", file = "Mod2_file2"}
-    -- and so forth
-end
--- and so forth
-TNSMI.Pack{ 
-    name = "Name",
-    -- ... other parameters
-    sound_table = soundtable
-}
-```
+> ```lua
+> local soundtable = {
+>     {key = "key", file = "file"},
+>     -- and so forth
+> }
+> if next(SMODS.find_mod("Mod1")) then 
+>     soundtable[#soundtable+1] = {key = "Mod1_snd", file = "Mod1_file"}
+>     soundtable[#soundtable+1] = {key = "Mod1_snd2", file = "Mod1_file2"}
+>     -- and so forth
+> end
+> if next(SMODS.find_mod("Mod2")) then 
+>     soundtable[#soundtable+1] = {key = "Mod2_snd", file = "Mod2_file"}
+>     soundtable[#soundtable+1] = {key = "Mod2_snd2", file = "Mod2_file2"}
+>     -- and so forth
+> end
+> -- and so forth
+> TNSMI.Pack{ 
+>     name = "Name",
+>     -- ... other parameters
+>     sound_table = soundtable
+> }
+> ```
