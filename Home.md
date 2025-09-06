@@ -22,6 +22,8 @@ root (a folder inside your mods directory)
     ├ ambientFire2.ogg?
     ... etc
 ```
+> [!note]
+> The entries marked with a question mark are optional.
 
 ## manifest.json
 
@@ -38,7 +40,7 @@ This file tells steamodded that your mod exists and how to load it. The most bar
 	"priority": 0,
 	"version": "1.0.0",
 	"dependencies": [
-		"tonsmith (>=1.*)"
+		"tonsmith (>=1.2.1)"
 	]
 }
 ```
@@ -82,6 +84,7 @@ Further details on how to utilize TNSMI.Pack below.
 This is a folder containing all assets (both sounds and thumbnail) for your soundpack. Inside it, create three folders: `1x`, `2x` and `sounds`.
 
 - The first two are where one places images, at normal and double the resolution. This is where one should place the soundpack's thumbnail, if any.\
+The thumbnail should be 71x95 (the standard size of any given card) static image.
 - The sounds folder is where one should place all the sound files. It is optional for the filenames to be the same as the sound one is replacing, but recommended if one isn't experienced on making mods.
 
 # TNSMI.Pack
@@ -103,13 +106,13 @@ description = {
     -- Add as many entries as languages one wants.
 }
 ```
-- `authors?` - Table/String array. A list of all authors of the soundpack
-- `mods?` - Table/String array. A list of all mods the soundpack replaces This is purely cosmetic.
-- `thumbnail?` - String. A thumbnail to be displayed in-game. It should point towards a 71x95 image inside /assets/1x, which sould be the same as 2x. It should exclude the file extension.
+- `authors?` - Table/String array. A list of all authors of the soundpack. It is recommended to also include the authors of the original sounds.
+- `mods?` - Table/String array. A list of mods the soundpack replaces the sounds of. If one is only replacing vanilla sounds, the list should only contain 'vanilla'.
+- `thumbnail?` - String. A thumbnail to be displayed in-game. It should point towards a 71x95 image inside `/assets/1x`, which should be the same as 2x. It should exclude the file extension.
 - `sound_table?` - Table. An array of all sound names that are in the soundpack. It should exclude the file extension.
   - `key` - The sound key one is replacing
   - `file?` - The file used for the sound. If absent, `key` is used
-  - `extention = ".ogg"` - The file extention used for the sound.
+  - `extension` = ".ogg"` - The file extension used for the sound.
   - `prefix?` - The prefix of the mod the sound originates from. Leave blank if is a vanilla sound.
   - `req_mod` - String. Used for modded sounds. Prevents the sound from being loaded if the specified mod isn't present.
 
@@ -117,7 +120,7 @@ For further information on the other parameters, check SMODS' documentation in [
 Template:
 ```lua
 sound_table = {
-    { key = "sound_key", prefix = "MyMod_", extention = ".wav", file = "sound_file", pitch = 0.7, volume = 0.6, sync = false },
+    { key = "sound_key", prefix = "MyMod", extension = ".wav", file = "sound_file", pitch = 0.7, volume = 0.6, sync = false },
 }
 ```
 
